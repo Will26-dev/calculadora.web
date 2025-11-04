@@ -13,3 +13,25 @@ function porcentaje() {
 function raiz() {
     if(pantalla.value !== '') pantalla.value = Math.sqrt(eval(pantalla.value));
 }
+
+// Detectar teclas del teclado
+document.addEventListener('keydown', function(event) {
+    const tecla = event.key;
+
+    // Números y operadores que aceptamos
+    if (/\d/.test(tecla) || ['+', '-', '*', '/', '.', '%'].includes(tecla)) {
+        agregar(tecla);
+    }
+    // Enter para calcular
+    else if (tecla === 'Enter') {
+        calcular();
+    }
+    // Backspace para borrar
+    else if (tecla === 'Backspace') {
+        borrar();
+    }
+    // Escape para limpiar pantalla
+    else if (tecla === 'Escape') {
+        limpiar();
+    }
+});
